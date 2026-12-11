@@ -23,6 +23,8 @@ import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
 import { Message } from "@vencord/discord-types";
 import { Menu } from "@webpack/common";
+import { openTranslationPreview } from "./SendTranslationModal";
+import { sendMessage } from "@utils/discord";
 
 import { settings } from "./settings";
 import { setShouldShowTranslateEnabledTooltip, TranslateChatBarIcon, TranslateIcon } from "./TranslateIcon";
@@ -60,6 +62,7 @@ function getMessageContent(message: Message) {
         || message.embeds?.find(embed => embed.type === "auto_moderation_message")?.rawDescription || "";
 }
 
+const approvedMessages = new Set<string>();
 let tooltipTimeout: any;
 
 export default definePlugin({
@@ -101,15 +104,24 @@ export default definePlugin({
         }
     },
 
-    async onBeforeMessageSend(_, message) {
+    async onBeforeMessageSend(channelId, message, options, props) {
         if (!settings.store.autoTranslate) return;
         if (!message.content) return;
+
+        const approvedKey = channelId + ":" + message.content;
+        if (approvedMessages.delete(approvedKey)) return;
 
         setShouldShowTranslateEnabledTooltip?.(true);
         clearTimeout(tooltipTimeout);
         tooltipTimeout = setTimeout(() => setShouldShowTranslateEnabledTooltip?.(false), 2000);
 
         const trans = await translate("sent", message.content);
-        message.content = trans.text;
+        if (props.hasAttachments || props.hasStickers) {
+            message.content = trans.text;
+            return;
+        }
+
+        openTranslationPreview(channelId, message.content, trans.text, options, approvedMessages);
+        return { cancel: true };
     }
 });
