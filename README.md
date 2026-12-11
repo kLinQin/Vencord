@@ -1,3 +1,8 @@
+<!-- EditLocalMessage plugin -->
+## EditLocalMessage Plugin
+
+This fork includes a local message editing plugin. It lets you change how messages appear in your client; edits are saved locally and do not modify Discord messages or change what other users see.
+
 # Vencord
 
 ![](https://img.shields.io/github/package-json/v/Vendicated/Vencord?style=for-the-badge&logo=github&logoColor=d3869b&label=&color=1d2021&labelColor=282828)
