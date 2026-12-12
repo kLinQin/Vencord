@@ -1,0 +1,23 @@
+
+.vc-hide-sidebar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--interactive-normal);
+    cursor: pointer;
+}
+
+.vc-hide-sidebar-btn:hover {
+    background: var(--background-modifier-hover);
+    color: var(--interactive-hover);
+}
+
+body.vc-hide-sidebar-active [class*='sidebarList'] {
+    display: none !important;
+}
