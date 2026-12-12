@@ -13,7 +13,7 @@ import { extractAndLoadChunksLazy } from "@webpack";
 import { ColorPicker, DisplayProfileUtils, IconUtils, Modal, NavigationRouter, openModalLazy, Select, showToast, TabBar, TextInput, useEffect, useLayoutEffect, useRef, useState } from "@webpack/common";
 
 import { CosmeticsEditor } from "./cosmetics";
-import { emptyOverride, getUserOverride, hasFlag, logger, OverrideFlags, saveUserOverride, UserOverride, UserTag } from "./data";
+import { emptyOverride, getUserOverride, hasFlag, logger, OverrideFlags, saveUserOverride, settings, UserOverride, UserTag } from "./data";
 import { exportImages, getImages, ImageChanges, ImageKind, imageTypes, importImages, saveImageChanges, UserImages, validateImage } from "./images";
 
 const cl = classNameFactory("vc-editUsers-");
@@ -496,6 +496,54 @@ export function openUserEditModal(user: User) {
     }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return value != null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isCosmetic(value: unknown) {
+    if (typeof value === "string") return true;
+    if (!isRecord(value) || typeof value.skuId !== "string") return false;
+    return Object.entries(value).every(([key, item]) =>
+        ["skuId", "name", "asset", "label", "palette"].includes(key) && typeof item === "string"
+    );
+}
+
+function validateUserOverrides(value: unknown): Record<string, Partial<UserOverride>> {
+    if (!isRecord(value)) throw new Error("Backup users must be an object.");
+
+    const stringFields = ["username", "usernameColor", "avatarUrl", "bannerUrl", "bannerColor", "pronouns"];
+    const cosmeticFields = ["decoration", "profileEffect", "nameplate", "profileFrame"];
+    const allowedFields = [...stringFields, ...cosmeticFields, "tag", "flags"];
+    const validTags = ["", "BOT", "OFFICIAL", "SERVER", "ORIGINAL_POSTER", "NONE"];
+    const users: Record<string, Partial<UserOverride>> = {};
+
+    for (const [userId, raw] of Object.entries(value)) {
+        if (!/^\d{17,20}$/.test(userId) || !isRecord(raw)) {
+            throw new Error("Backup contains an invalid user override.");
+        }
+
+        for (const [key, field] of Object.entries(raw)) {
+            if (!allowedFields.includes(key)) throw new Error("Backup contains an unknown override field.");
+            if (stringFields.includes(key) && typeof field !== "string") {
+                throw new Error("Backup contains an invalid text override.");
+            }
+            if (cosmeticFields.includes(key) && !isCosmetic(field)) {
+                throw new Error("Backup contains an invalid cosmetic override.");
+            }
+            if (key === "tag" && !validTags.includes(String(field))) {
+                throw new Error("Backup contains an invalid message tag.");
+            }
+            if (key === "flags" && (!Number.isInteger(field) || Number(field) < 0 || Number(field) > 255)) {
+                throw new Error("Backup contains invalid override flags.");
+            }
+        }
+
+        users[userId] = raw as Partial<UserOverride>;
+    }
+
+    return users;
+}
+
 export function ImageBackup() {
     const [busy, setBusy] = useState(false);
 
@@ -504,7 +552,7 @@ export function ImageBackup() {
         try {
             await action();
         } catch (error) {
-            logger.error("Image backup failed", error);
+            logger.error("EditUsers backup/restore failed", error);
             showToast({ text: errorMessage(error), variant: "critical" });
         } finally {
             setBusy(false);
@@ -513,23 +561,46 @@ export function ImageBackup() {
 
     return (
         <div className={cl("backup")}>
-            <Paragraph>Back up local avatars and banners. Import replaces matching images by user ID.</Paragraph>
+            <Paragraph>Export or restore EditUsers overrides and local avatar/banner images as one JSON backup. Restore replaces existing EditUsers data.</Paragraph>
             <Flex>
                 <FileButton
-                    label="Import Images"
+                    label="Import Backup"
                     accept=".json,application/json"
                     disabled={busy}
                     onSelect={file => run(async () => {
-                        const count = await importImages(file);
-                        showToast({ text: `Imported images for ${count} ${count === 1 ? "user" : "users"}.`, variant: "success" });
+                        const parsed: unknown = JSON.parse(await file.text());
+
+                        if (!isRecord(parsed) || parsed.format !== "EditUsersBackup" || parsed.version !== 1) {
+                            const count = await importImages(file);
+                            showToast({ text: `Imported legacy images for ${count} ${count === 1 ? "user" : "users"}.`, variant: "success" });
+                            return;
+                        }
+
+                        const users = validateUserOverrides(parsed.users);
+                        if (!isRecord(parsed.images)) throw new Error("Backup images must be an object.");
+
+                        const imageFile = new File([JSON.stringify(parsed.images)], "edit-users-images.json", { type: "application/json" });
+                        const imageCount = await importImages(imageFile, true);
+                        settings.store.users = users;
+                        showToast({ text: `Restored EditUsers data for ${Object.keys(users).length} users and images for ${imageCount} users.`, variant: "success" });
                     })}
                 />
                 <Button
                     variant="secondary"
                     disabled={busy}
-                    onClick={() => run(async () => saveFile(await exportImages()))}
+                    onClick={() => run(async () => {
+                        const imageFile = await exportImages();
+                        const backup = {
+                            format: "EditUsersBackup",
+                            version: 1,
+                            users: settings.plain.users ?? {},
+                            images: JSON.parse(await imageFile.text())
+                        };
+                        const file = new File([JSON.stringify(backup, null, 2)], "edit-users-backup.json", { type: "application/json" });
+                        await saveFile(file);
+                    })}
                 >
-                    Export Images
+                    Export Backup
                 </Button>
             </Flex>
         </div>

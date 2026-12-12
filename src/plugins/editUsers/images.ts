@@ -209,7 +209,7 @@ async function readBackupImage(data: unknown) {
     return image;
 }
 
-export async function importImages(file: File) {
+export async function importImages(file: File, replace = false) {
     const backup: unknown = JSON.parse(await file.text());
     if (!isRecord(backup)) {
         throw new Error("The backup must be a JSON object mapping user IDs to images.");
@@ -234,6 +234,15 @@ export async function importImages(file: File) {
             }
         }
         changes.set(userId, images);
+    }
+
+    if (replace) {
+        const existingKeys = await DataStore.keys<string>(getStore());
+        const importedKeys = new Set(changes.keys());
+        await DataStore.delMany(existingKeys, getStore());
+        for (const userId of existingKeys) {
+            if (!importedKeys.has(userId)) updateImages(userId, { avatar: null, banner: null });
+        }
     }
 
     await saveImageChanges(changes);
