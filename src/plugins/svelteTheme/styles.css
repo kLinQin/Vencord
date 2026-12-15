@@ -1,0 +1,451 @@
+/* [themes/svelte-theme.css] — Colors from Svelte (VitePress) */
+/* =========================================
+   RADIUS CONTROL (rounded none)
+   ========================================= */
+:root {
+  --svelte-radius: 1px;
+}
+
+body.vc-svelte-no-round {
+  --svelte-radius: 0;
+}
+
+body.vc-svelte-no-round,
+body.vc-svelte-no-round * {
+  border-radius: 0 !important;
+}
+
+
+/* =========================================
+   VARIABLES (dari JSON Svelte Dark)
+   ========================================= */
+:root {
+  /* Base */
+  --svelte-bg: hsl(220, 10%, 12%);
+  --svelte-bg-alt: hsl(220, 8%, 10%);
+  --svelte-surface: hsl(220, 12%, 14%);
+  --svelte-surface-2: hsl(220, 14%, 16%);
+  --svelte-surface-3: hsl(220, 8%, 10%);
+  --svelte-border: hsl(220, 15%, 22%);
+
+  /* Text */
+  --svelte-text: hsl(220, 3%, 75%);
+  --svelte-text-muted: hsl(220, 5%, 65%);
+  --svelte-text-dim: hsl(220, 5%, 55%);
+  --svelte-text-faint: hsl(220, 5%, 45%);
+
+  /* Accent */
+  --svelte-primary: hsl(12, 94%, 62%);
+  --svelte-primary-hover: hsl(12, 94%, 72%);
+  --svelte-primary-soft: hsla(12, 94%, 62%, 0.16);
+  --svelte-primary-soft-hover: hsla(12, 94%, 62%, 0.30);
+
+  /* Interactive */
+  --svelte-hover: hsl(220, 14%, 18%);
+  --svelte-active: hsl(220, 15%, 21%);
+  --svelte-selection: hsl(220, 15%, 21%);
+
+  /* Semantic */
+  --svelte-error: hsl(0, 70%, 68%);
+  --svelte-success: hsl(140, 40%, 65%);
+  --svelte-warning: hsl(41, 37%, 68%);
+  --svelte-info: hsl(204, 88%, 65%);
+
+  /* Accents palette */
+  --svelte-blue: hsl(204, 88%, 65%);
+  --svelte-green: hsl(140, 40%, 65%);
+  --svelte-yellow: hsl(41, 37%, 68%);
+  --svelte-purple: hsl(280, 60%, 70%);
+}
+
+/* Override variabel bawaan Discord */
+.theme-dark {
+  --background-primary: var(--svelte-bg) !important;
+  --background-secondary: var(--svelte-surface-3) !important;
+  --background-secondary-alt: var(--svelte-surface-3) !important;
+  --background-tertiary: var(--svelte-bg) !important;
+  --background-accent: var(--svelte-primary) !important;
+  --background-floating: var(--svelte-surface) !important;
+  --background-modifier-hover: var(--svelte-hover) !important;
+  --background-modifier-active: var(--svelte-active) !important;
+  --background-modifier-selected: var(--svelte-selection) !important;
+
+  --text-normal: var(--svelte-text) !important;
+  --text-muted: var(--svelte-text-muted) !important;
+  --text-link: var(--svelte-primary) !important;
+  --header-primary: var(--svelte-text) !important;
+  --header-secondary: var(--svelte-text-muted) !important;
+
+  --interactive-normal: var(--svelte-text-muted) !important;
+  --interactive-hover: var(--svelte-text) !important;
+  --interactive-active: var(--svelte-text) !important;
+  --interactive-muted: var(--svelte-text-dim) !important;
+
+  --channeltextarea-background: var(--svelte-surface) !important;
+  --deprecated-text-input-bg: var(--svelte-surface-2) !important;
+  --deprecated-text-input-border: var(--svelte-border) !important;
+
+  --info-positive-text: var(--svelte-success) !important;
+  --info-warning-text: var(--svelte-warning) !important;
+  --info-danger-text: var(--svelte-error) !important;
+  --text-danger: var(--svelte-error) !important;
+}
+
+/* =========================================
+   FONT (IBM Plex Serif dari GitHub)
+   ========================================= */
+@font-face {
+  font-family: 'IBMPlexSerif';
+  src: url('https://raw.githubusercontent.com/kLinQin/wuwa-data/main/font/IBMPlexSerif-Light.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* =========================================
+   GLOBAL RESET
+   ========================================= */
+* {
+  font-family: 'IBMPlexSerif', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 100 !important;
+  scrollbar-width: none !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-button {
+  display: none !important;
+}
+
+/* =========================================
+   SIDEBAR & CHANNEL LIST (SPESIFIK)
+   ========================================= */
+/* Nama channel — hanya di dalam link channel */
+.link_TNyK-N .name_TNyK-N,
+.link_TNyK-N .name_TNyK-N span,
+.link_TNyK-N .name_TNyK-N div {
+  color: var(--svelte-text-muted) !important;
+  font-weight: 100 !important;
+}
+
+.link_TNyK-N:hover .name_TNyK-N,
+.link_TNyK-N:hover .name_TNyK-N span,
+.link_TNyK-N:hover .name_TNyK-N div {
+  color: var(--svelte-text) !important;
+}
+
+/* Ikon channel */
+.link_TNyK-N .icon_TNyK-N {
+  color: var(--svelte-text-muted) !important;
+}
+
+/* Channel terpilih */
+.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N,
+.selected_Wx6SnQ .link_TNyK-N {
+  background: var(--svelte-primary) !important;
+  color: var(--svelte-text) !important;
+  border-radius: 1px !important;
+}
+
+.wrapper_TNyK-N.modeSelected_TNyK-N .name_TNyK-N,
+.wrapper_TNyK-N.modeSelected_TNyK-N .name_TNyK-N span,
+.wrapper_TNyK-N.modeSelected_TNyK-N .name_TNyK-N div,
+.wrapper_TNyK-N.modeSelected_TNyK-N .icon_TNyK-N {
+  color: var(--svelte-text) !important;
+}
+
+/* Unread dot */
+.unread_TNyK-N,
+.unreadImportant_TNyK-N {
+  background: var(--svelte-primary) !important;
+  border-radius: 1px !important;
+}
+
+/* Progress bar boost */
+.progress_BFMMcK,
+.progressContainer_BFMMcK {
+  background: var(--svelte-primary) !important;
+  border-radius: 1px !important;
+}
+
+/* Kategori channel (h3) */
+.containerDefault_yOdhm_ .name_yOdhm_,
+.containerDefault_yOdhm_ .name_yOdhm_ div {
+  color: var(--svelte-text-muted) !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+/* Unread important */
+.wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N,
+.wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N span,
+.wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N div,
+.wrapper_TNyK-N.modeUnreadImportant_TNyK-N .icon_TNyK-N {
+  color: var(--svelte-primary) !important;
+}
+
+/* Section divider */
+.sectionDivider_ysO7Gy {
+  border-color: var(--svelte-border) !important;
+}
+
+/* Thread */
+.typeThread_TNyK-N .name_TNyK-N,
+.typeThread_TNyK-N .name_TNyK-N div {
+  color: var(--svelte-text-muted) !important;
+}
+
+/* Banner server tidak tertutup scroller */
+.theme-dark [class*="scroller_"]:has([aria-hidden="true"][style*="84px"]) {
+  background: transparent !important;
+}
+
+/* =========================================
+   CHAT MESSAGES & CONTENT
+   ========================================= */
+.theme-dark .chat_z_gUBg,
+.theme-dark .chatContent_z_gUBg,
+.theme-dark [class*="scroller_"] {
+  background: var(--svelte-bg) !important;
+}
+
+/* Scroller channel transparan biar header server di belakangnya terlihat */
+.theme-dark #channels {
+  background: transparent !important;
+}
+
+/* Guild rail scroller di-elevate biar tidak hitam pekat */
+.theme-dark [data-list-id="guildsnav"] [class*="scroller_"] {
+  background: var(--svelte-surface-2) !important;
+}
+
+.theme-dark .username_c19a55,
+.theme-dark [class*="username_"] {
+  color: var(--svelte-primary) !important;
+}
+
+.theme-dark .messageContent_c19a55,
+.theme-dark [class*="messageContent_"],
+.theme-dark .embedTitle__623de,
+.theme-dark .fileName__4d95d,
+.theme-dark .tagText__10651,
+.theme-dark .hljs {
+  color: var(--svelte-text) !important;
+}
+
+.theme-dark .repliedTextPreview_c19a55,
+.theme-dark [class*="repliedTextPreview_"],
+.theme-dark .embedDescription__623de,
+.theme-dark .embedProvider__623de,
+.theme-dark .embedFooter__623de,
+.theme-dark .reactionCount__23977,
+.theme-dark .headerText__122e4,
+.theme-dark .hoverBarButton_f84418,
+.theme-dark .edited_c19a55 {
+  color: var(--svelte-text-muted) !important;
+}
+
+.theme-dark .edited_c19a55,
+.theme-dark [class*="edited_"] {
+  font-style: italic !important;
+}
+
+.theme-dark .mention {
+  background: var(--svelte-primary-soft) !important;
+  color: var(--svelte-primary) !important;
+  border-radius: 1px !important;
+  padding: 0 4px !important;
+}
+
+.theme-dark .mention:hover {
+  background: var(--svelte-primary-soft-hover) !important;
+}
+
+.theme-dark .blockquoteDivider__75297,
+.theme-dark .headerIcon__122e4 {
+  background: var(--svelte-primary) !important;
+  color: var(--svelte-primary) !important;
+}
+
+.theme-dark .divider_SY_P2T,
+.theme-dark [class*="divider_"] {
+  border-color: var(--svelte-border) !important;
+}
+
+/* =========================================
+   EMBEDS, REACTIONS & COMPONENTS
+   ========================================= */
+.theme-dark .embedFull__623de,
+.theme-dark .embed_XyW1ZT,
+.theme-dark .embedMedia_XyW1ZT,
+.theme-dark .reaction__23977,
+.theme-dark .buttons__5126c,
+.theme-dark .chipletContainerInner__10651,
+.theme-dark .chipletContainerInner_k8jyN7 {
+  background: var(--svelte-surface-2) !important;
+  border: 1px solid var(--svelte-border) !important;
+  border-radius: 1px !important;
+}
+
+.theme-dark .embedFull__623de,
+.theme-dark .embed_XyW1ZT {
+  border-left: 2px solid var(--svelte-primary) !important;
+}
+
+.theme-dark .reaction__23977:hover,
+.theme-dark .reactionMe__23977 {
+  border-color: var(--svelte-primary) !important;
+}
+
+.theme-dark .hoverBarButton_f84418:hover {
+  color: var(--svelte-primary) !important;
+}
+
+.theme-dark .footerContainer__122e4 {
+  border-top: 1px solid var(--svelte-border) !important;
+  color: var(--svelte-text-muted) !important;
+}
+
+.theme-dark .avatarDecoration_c19a55 {
+  border-color: var(--svelte-surface) !important;
+}
+
+.theme-dark .emoji {
+  filter: none !important;
+}
+
+/* =========================================
+   INPUT AREA (KELAS ASLI DARI HTML)
+   ========================================= */
+.theme-dark .channelBottomBarArea_z_gUBg {
+  background: var(--svelte-bg) !important;
+}
+
+.theme-dark .channelTextArea_z_gUBg,
+.theme-dark .channelTextArea_2x8-Qn {
+  background: var(--svelte-surface) !important;
+  border: 1px solid var(--svelte-border) !important;
+  border-radius: 1px !important;
+}
+
+.theme-dark .scrollableContainer_2x8-Qn,
+.theme-dark .themedBackground_2x8-Qn {
+  background: var(--svelte-surface) !important;
+  border-radius: 1px !important;
+}
+
+.theme-dark .inner_2x8-Qn {
+  background: transparent !important;
+}
+
+.theme-dark .textArea_2x8-Qn,
+.theme-dark .textAreaSlate_2x8-Qn,
+.theme-dark .slateTextArea_q99V_- {
+  background: transparent !important;
+  color: var(--svelte-text) !important;
+}
+
+.theme-dark .placeholder_SHcSVi {
+  color: var(--svelte-text-dim) !important;
+}
+
+.theme-dark .button_2x8-Qn,
+.theme-dark .button_hfM7yP {
+  color: var(--svelte-text-muted) !important;
+}
+
+.theme-dark .button_2x8-Qn:hover,
+.theme-dark .button_hfM7yP:hover {
+  color: var(--svelte-primary) !important;
+}
+
+.theme-dark .emojiButton_2x8-Qn,
+.theme-dark .emojiButton_SjG8Ug {
+  color: var(--svelte-text-muted) !important;
+}
+
+.theme-dark .emojiButton_2x8-Qn:hover,
+.theme-dark .emojiButton_SjG8Ug:hover {
+  color: var(--svelte-primary) !important;
+}
+
+/* =========================================
+   HIDE SPECIFIC BUTTONS
+   ========================================= */
+.button_e6e74f {
+  display: none !important;
+}
+
+/* =========================================
+   GLOBAL BORDER RADIUS OVERRIDE (1px)
+   ========================================= */
+.embedFull__623de, .embed_XyW1ZT, .embedMedia_XyW1ZT,
+.card__0e8c1, .cardPrimary__0e8c1, .cardSecondary__0e8c1,
+.message__5126c, .wrapper_c19a55, .reaction__23977, .reactionInner__23977,
+.button_a22cb0, .button__24af7, .button_2x8-Qn, .button_hfM7yP,
+.lookFilled-1Gx00P,
+.channelBottomBarArea_z_gUBg, .channelTextArea_z_gUBg,
+.scrollableContainer_2x8-Qn, .themedBackground_2x8-Qn,
+.textArea_2x8-Qn, .textAreaSlate_2x8-Qn, .slateTextArea_q99V_,
+.guildInviteContainer__083ae,
+.footer__083ae, .floatingFooter__083ae, .gradient__083ae,
+.gameIcon__4e338, .gameIconButton__4e338, .gameIconImage__4e338,
+.trait_a2b4d3, .chipletContainerInner__10651, .chipletContainerInner_k8jyN7,
+.roleMention__75297,
+.mention, .channelMention, .codeView__4d95d, .hljs,
+.badge__10651, .guildBadge__85d16, .numberBadge-2s8kKX,
+.divider__5126c, .divider__908e2, .content__908e2, .divider_SY_P2T,
+.popout-3sVMXz, .menu-1QACrC, .modal-1UGdnR, .voiceBar__7aaec,
+.progress__0d0f9, .progressContainer__0d0f9, .guildIconImage_d28ae0,
+.guildIconV2Container__85d16, .mosaicItem__6c706, .mosaicItemContent__6c706,
+.fileName__4d95d, .buttons__5126c, .buttonsInner__5126c,
+::-webkit-scrollbar-thumb {
+  border-radius: 1px !important;
+}
+
+/* Optimize rendering performance */
+.theme-dark .chat_z_gUBg,
+.theme-dark .chatContent_z_gUBg,
+.theme-dark [class*="scroller_"] {
+  will-change: transform !important;
+}
+
+/* =========================================
+   MOBILE OPTIMIZATIONS (Battery Saver)
+   ========================================= */
+@media (max-width: 768px) {
+  .topic__6ec1a {
+    display: none !important;
+  }
+
+  .sidebar__5e434.hidden__5e434 {
+    display: flex !important;
+    visibility: visible !important;
+    width: var(--custom-guild-sidebar-width) !important;
+  }
+
+  .search__49676 {
+    display: block !important;
+    min-width: 100px !important;
+    max-width: 120px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .searchBar_c322aa,
+  .searchBar__25bec {
+    min-width: 100px !important;
+  }
+
+  .editor__25bec {
+    min-width: 60px !important;
+  }
+
+  .toolbar__9293f {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 2px !important;
+  }
+
+  .toolbar__9293f > [role="button"] {
+    flex-shrink: 0 !important;
+    min-width: 32px !important;
+  }
+}

@@ -199,8 +199,23 @@ body.vc-claude-no-round * {
    ========================================= */
 .theme-dark .chat_z_gUBg,
 .theme-dark .chatContent_z_gUBg,
+/* Banner server tidak tertutup scroller */
+.theme-dark [class*="scroller_"]:has([aria-hidden="true"][style*="84px"]) {
+  background: transparent !important;
+}
+
 .theme-dark [class*="scroller_"] {
   background: var(--claude-bg) !important;
+}
+
+/* Scroller channel transparan biar header server di belakangnya terlihat */
+.theme-dark #channels {
+  background: transparent !important;
+}
+
+/* Guild rail scroller di-elevate biar tidak hitam pekat */
+.theme-dark [data-list-id="guildsnav"] [class*="scroller_"] {
+  background: var(--claude-surface-2) !important;
 }
 
 .theme-dark .username_c19a55,
