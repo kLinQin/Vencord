@@ -1,5 +1,10 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 eggs
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 import { definePluginSettings } from "@api/Settings";
-import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
 import { createRoot, React, useEffect } from "@webpack/common";
 import type { Root } from "react-dom/client";
